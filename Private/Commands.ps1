@@ -98,8 +98,8 @@ function Get-DcServiceCandidate {
     switch ($Source) {
         'Running' {
             $running = Get-DcRunningService -ComposeArguments $ComposeArguments -Engine $Engine
-            if ($running.Count -gt 0) { return , $running }
-            return , @($Project.Services.Name)
+            # keep compose file order
+            return , @($Project.Services.Name | Where-Object { $_ -in $running })
         }
         'Build' { return , @($Project.Services | Where-Object { $_.Build } | ForEach-Object Name) }
         'Image' { return , @($Project.Services | Where-Object { $_.Image } | ForEach-Object Name) }
