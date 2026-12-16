@@ -23,9 +23,15 @@ winget install charmbracelet.gum      # or: scoop install charm-gum
 ## Install
 
 ```powershell
-git clone https://github.com/evg4b/dc.git "$HOME\Documents\PowerShell\Modules\dc"
+$modules = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell\Modules'
+git clone https://github.com/evg4b/dc.git (Join-Path $modules 'dc')
 Import-Module dc        # add to $PROFILE to load it in every session
 ```
+
+`MyDocuments` is used instead of `$HOME\Documents` because Documents is often redirected
+(e.g. to OneDrive). If `Import-Module dc` still can't find the module, check that the folder is
+listed in `$env:PSModulePath -split ';'`, or import it by path:
+`Import-Module <clone>\dc.psd1`.
 
 ## Usage
 
