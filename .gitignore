@@ -1,0 +1,4 @@
+*.log
+testResults.xml
+.vscode/
+.idea/
