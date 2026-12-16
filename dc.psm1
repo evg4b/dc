@@ -7,4 +7,6 @@ foreach ($file in @($private) + @($public)) {
     if ($file) { . $file.FullName }
 }
 
+Register-DcCompleter
+
 Export-ModuleMember -Function 'dc', 'dcw'
